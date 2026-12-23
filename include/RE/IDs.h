@@ -3587,6 +3587,7 @@ namespace RE::ID
 		inline constexpr REL::VariantID ForceWeather{ 698558, 2208861 };
 		inline constexpr REL::VariantID ResetWeather{ 6511, 2208860 };
 		inline constexpr REL::VariantID SetWeather{ 1244028, 2208859 };
+		inline constexpr REL::VariantID SetWetnessEnvMap{ 1529608, 2208837 };
 		inline constexpr REL::VariantID LoadGame{ 531797, 2208883 };
 		inline constexpr REL::VariantID Update{ 1322941, 2208846 };
 		inline constexpr REL::VariantID UpdateColors{ 1037177, 2208849 };
