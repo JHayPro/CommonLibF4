@@ -7,6 +7,7 @@
 #include "RE/L/LIGHT_CREATE_PARAMS.h"
 #include "RE/N/NiNode.h"
 #include "RE/N/NiPointer.h"
+#include "RE/N/NiTexture.h"
 
 namespace RE
 {
@@ -116,9 +117,11 @@ namespace RE
 		BSPortalGraph*                                  portalGraph;              // 238
 		std::byte                                       unk240[0xB8];             // 240
 		// Precipitation::Update writes both; shaders read them from b12 c30.xy.
-		float     wetness;         // 2F8
-		float     rainTransition;  // 2FC
-		std::byte unk300[0x30];    // 300
+		float                wetness;         // 2F8
+		float                rainTransition;  // 2FC
+		std::byte            unk300[0x20];    // 300
+		NiPointer<NiTexture> wetnessEnvMap;   // 320 - reflected by wet draws without an envmap
+		std::byte            unk328[0x8];     // 328
 	};
 	static_assert(sizeof(ShadowSceneNode) == 0x330);
 	static_assert(offsetof(ShadowSceneNode, nonShadowLights) == 0x158);
@@ -138,4 +141,5 @@ namespace RE
 	static_assert(offsetof(ShadowSceneNode, portalGraph) == 0x238);
 	static_assert(offsetof(ShadowSceneNode, wetness) == 0x2F8);
 	static_assert(offsetof(ShadowSceneNode, rainTransition) == 0x2FC);
+	static_assert(offsetof(ShadowSceneNode, wetnessEnvMap) == 0x320);
 }

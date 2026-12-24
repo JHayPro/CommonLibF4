@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/B/BSFixedString.h"
+#include "RE/B/BSTextureDB.h"
 #include "RE/N/NiPoint3.h"
 #include "RE/N/NiPointer.h"
 
@@ -88,18 +89,20 @@ namespace RE
 		}
 
 		// members
-		std::byte             field_0x8[0x8];                     // 08
-		OcclusionMapData      occlusionData;                      // 10
-		BSFixedString         wetnessEnvMap;                      // 70
-		std::byte             wetnessEnvMapTexture[0x80 - 0x78];  // 78 - BSResource::RHandleType<...NiTexture...>
-		NiPointer<BSGeometry> precipParticleGeometry;             // 80
-		NiPointer<BSGeometry> prevPrecipParticleGeometry;         // 88
-		float                 precipUpdateValue;                  // 90 - constructed 4096.0f
-		float                 precipFadeScale;                    // 94 - constructed 1.0f
-		float                 prevPrecipFade;                     // 98 - constructed 1.0f
-		float                 wetness;                            // 9C
+		std::byte        field_0x8[0x8];  // 08
+		OcclusionMapData occlusionData;   // 10
+		BSFixedString    wetnessEnvMap;   // 70
+		// Update installs only state 3; a re-requested state 4 entry never lands.
+		BSTextureDB::RHandleType wetnessEnvMapTexture;        // 78
+		NiPointer<BSGeometry>    precipParticleGeometry;      // 80
+		NiPointer<BSGeometry>    prevPrecipParticleGeometry;  // 88
+		float                    precipUpdateValue;           // 90 - constructed 4096.0f
+		float                    precipFadeScale;             // 94 - constructed 1.0f
+		float                    prevPrecipFade;              // 98 - constructed 1.0f
+		float                    wetness;                     // 9C
 	};
 	static_assert(offsetof(Precipitation, occlusionData) == 0x10);
+	static_assert(offsetof(Precipitation, wetnessEnvMapTexture) == 0x78);
 	static_assert(offsetof(Precipitation, wetness) == 0x9C);
 	static_assert(sizeof(Precipitation) == 0xA0);
 }
